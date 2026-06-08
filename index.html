@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ShopVista – E-Commerce Product Catalog. Thiranex Web Dev Internship Capstone Project."/>
+  <title>ShopVista – Product Catalog</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <a class="nav-logo" href="#"><span>Shop</span>Vista</a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <button class="nav-cart" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">New Season — 2026</div>
+    <h1>Discover <em>Premium</em> Products You'll Love</h1>
+    <p>Curated collections across electronics, fashion, home décor, and more — all in one beautiful catalog.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-primary">Browse Catalog</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-block">📱</div>
+    <div class="hero-img-block">👟</div>
+    <div class="hero-img-block">🎧</div>
+    <div class="hero-img-block">🏠</div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">2,400+</div><div class="stat-lbl">Products</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-lbl">Satisfaction</div></div>
+  <div class="stat"><div class="stat-num">50K+</div><div class="stat-lbl">Customers</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Support</div></div>
+</div>
+
+<!-- ══════════════ CATALOG ══════════════ -->
+<section class="catalog-section" id="catalog">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Our <span>Catalog</span></h2>
+      <p style="color:var(--mid);font-size:0.9rem;margin-top:6px">Click any product to view full details</p>
+    </div>
+  </div>
+
+  <!-- Controls: Search + Sort -->
+  <div class="controls-row">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="filterProducts()"/>
+    </div>
+    <div class="sort-wrap">
+      <select id="sortSelect" onchange="setSort(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('electronics',this)">Electronics</button>
+    <button class="filter-btn" onclick="setFilter('fashion',this)">Fashion</button>
+    <button class="filter-btn" onclick="setFilter('home',this)">Home & Living</button>
+    <button class="filter-btn" onclick="setFilter('sports',this)">Sports</button>
+    <button class="filter-btn" onclick="setFilter('beauty',this)">Beauty</button>
+  </div>
+
+  <!-- Cart Saved Note -->
+  <div class="cart-note">✅ Your cart is automatically saved — items persist between visits.</div>
+
+  <!-- Product Grid -->
+  <div class="product-grid" id="productGrid">
+    <p style="color:var(--mid);padding:32px 0;">Loading products…</p>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="contact-section" id="contact">
+  <h2 class="section-title">Get in <span>Touch</span></h2>
+  <p class="contact-sub">Have a question or feedback? We'd love to hear from you.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email Us</h4>
+          <p>support@shopvista.in</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p>+91 98765 43210 (Mon–Fri, 9AM–6PM)</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>Chennai, Tamil Nadu, India</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Response Time</h4>
+          <p>Within 24 hours on business days</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" id="contactName" placeholder="Your full name" required/>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="your@email.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>General Enquiry</option>
+          <option>Order Issue</option>
+          <option>Return / Refund</option>
+          <option>Product Feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea rows="5" placeholder="Write your message here…" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="about-section" id="about">
+  <h2>Built as a <span style="color:var(--accent)">Capstone Project</span></h2>
+  <p>ShopVista is a full-stack E-Commerce Product Catalog built as part of a Web Development internship capstone at Thiranex. It demonstrates modular architecture, client-side routing, real product images, dark/light theme, and deployment-ready code.</p>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-icon">⚡</div>
+      <h4>Performance</h4>
+      <p>Lazy-load images, minified assets</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🔀</div>
+      <h4>Routing</h4>
+      <p>Client-side filters, sort & search</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">📦</div>
+      <h4>Modular</h4>
+      <p>Separate HTML, CSS, JS, JSON</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌓</div>
+      <h4>Themed</h4>
+      <p>Dark & light mode with persistence</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🚀</div>
+      <h4>Deployable</h4>
+      <p>Vercel / Netlify / GitHub Pages</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo"><span>Shop</span>Vista</div>
+  <p>A full-stack capstone project demonstrating professional web development — modular architecture, routing, real images, dark mode, and live deployment.</p>
+  <div class="footer-links">
+    <a href="#catalog">Catalog</a>
+    <a href="#contact">Contact</a>
+    <a href="#about">About</a>
+    <a href="https://github.com" target="_blank">GitHub ↗</a>
+  </div>
+  <div class="copy">© 2026 ShopVista — Thiranex Web Development Internship Capstone</div>
+</footer>
+
+<!-- ══════════════ CART PANEL ══════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-btn" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-saved-note">✅ Cart is automatically saved to your browser.</div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart"><div>🛒</div>Your cart is empty</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ══════════════ PRODUCT MODAL ══════════════ -->
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+  <button class="modal-close" onclick="closeModal()">×</button>
+</div>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- Script -->
+<script src="script.js"></script>
+</body>
+</html>
